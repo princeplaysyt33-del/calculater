@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Calculator</title>
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0f2027, #000000);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.calculator {
+    background: #0a0a0a;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #00f7ff, inset 0 0 20px #00f7ff;
+    border: 2px solid #00f7ff;
+    width: 90%;
+    max-width: 340px;
+}
+
+.display {
+    width: 100%;
+    height: 60px;
+    background: #000;
+    color: #00ffcc;
+    font-size: 28px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 10px #00f7ff;
+    overflow-x: auto;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    background: #111;
+    color: #00f7ff;
+    box-shadow: 0 0 10px #00f7ff;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #00f7ff;
+    color: black;
+    transform: scale(1.08);
+}
+
+.operator {
+    color: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+.equal {
+    background: #00ff99;
+    color: black;
+    grid-column: span 2;
+}
+
+.clear {
+    background: #ff0033;
+    color: white;
+}
+
+@media(max-width:480px){
+    .display{font-size:22px;height:55px;}
+    button{height:55px;font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="append('%')">%</button>
+        <button onclick="append('/')">÷</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('-')">-</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="calculate()" class="equal">=</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+    </div>
+</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+let display = document.getElementById("display");
+let sound = document.getElementById("clickSound");
+
+function playSound(){ sound.currentTime = 0; sound.play(); }
+
+function append(value) {
+    playSound();
+    if (display.innerText === "0") {
+        display.innerText = value;
+    } else {
+        display.innerText += value;
+    }
+}
+
+function clearDisplay() {
+    playSound();
+    display.innerText = "0";
+}
+
+function calculate() {
+    playSound();
+    try {
+        display.innerText = eval(display.innerText);
+    } catch {
+        display.innerText = "Error";
+    }
+}
+
+// KEYBOARD SUPPORT
+
+document.addEventListener("keydown", function(e) {
+    if (!isNaN(e.key) || ['+','-','*','/','.','%'].includes(e.key)) {
+        append(e.key);
+    }
+    if (e.key === "Enter") calculate();
+    if (e.key === "Backspace") display.innerText = display.innerText.slice(0,-1) || '0';
+    if (e.key.toLowerCase() === "c") clearDisplay();
+});
+</script>
+
+</body>
+</html>
